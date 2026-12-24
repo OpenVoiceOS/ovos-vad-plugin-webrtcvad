@@ -35,13 +35,13 @@ python3 docs/check_examples.py
 
 - Open pull requests against `dev`. `build_tests.yml` and `license_check.yml` run on them.
 - Do not edit `version.py`. `release_workflow.yml` and `publish_stable.yml` own it.
-- The labels of a merged pull request select the version part. `conventional-label.yml` adds labels from the title.
+- The labels of a merged pull request select the version part: `breaking` is major, `feature` or `enhancement` is minor, `fix` or `bug` is build. Without one of these labels, only the alpha number increases. After a stable release, the build number also increases. Add the correct label before the merge.
 - `license_check.yml` checks the licenses of the dependencies.
 - The entry point name `ovos-vad-plugin-webrtcvad` is the `module` value in the configuration of users. Do not change it.
 
 The tests require these results:
 
 - A silent frame of 30 ms is silence.
-- 15 frames of speech start the speech state.
+- With `vad_mode` 1, `is_silence` returns `False` for the speech frame that follows 15 frames of speech.
 - `reset()` returns the engine to silence.
 - The listener loop emits `recognizer_loop:utterance` for `command.wav`.

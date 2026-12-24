@@ -67,8 +67,20 @@ for name in ("num_voiced", "num_unvoiced"):
 rate = 16000  # default of listener.sample_rate, set in ovos-plugin-manager
 frame_ms = defaults["frame_duration_ms"]
 window = int(defaults["padding_duration_ms"] / frame_ms)
-needed = next(n for n in range(window + 2) if n > defaults["thresh"] * window)
+
+
+def frames_needed(thresh):
+    return next(n for n in range(window + 2) if n > thresh * window)
+
+
+needed = frames_needed(defaults["thresh"])
 how = read("docs/how-it-works.md")
+same = re.search(r"a `thresh` of ([\d.]+) gives the same delay as (\d+\.\d+)", how)
+compare("default thresh in the step example", float(same.group(2)), defaults["thresh"])
+compare(f"frames for thresh {same.group(1)}", frames_needed(float(same.group(1))), needed)
+full = re.search(r"A `thresh` of ([\d.]+) needs all (\d+) frames", how)
+compare(f"frames for thresh {full.group(1)}",
+        (int(full.group(2)), frames_needed(float(full.group(1)))), (window, window))
 values = {r[0]: r[1] for r in rows(how, "| Quantity | Value |")}
 compare("how-it-works value table", values, {
     "Frame size": f"{int(rate * (frame_ms / 1000.0) * 2)} bytes",

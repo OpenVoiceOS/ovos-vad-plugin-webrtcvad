@@ -47,6 +47,8 @@ To change the delays:
 - Increase `thresh` or `padding_duration_ms`. The plugin then needs more speech to start and more silence to stop.
 - Decrease them. The plugin then reacts sooner, and a short noise can start the speech state.
 
+The delays change in steps of one frame. The plugin needs the smallest whole number of frames that is more than `thresh` x window size. So a small change of a value can have no effect. With the default window of 10 frames, a `thresh` of 0.85 gives the same delay as 0.8. A `thresh` of 0.9 needs all 10 frames.
+
 Two settings stop all detection, and the plugin reports silence for all audio:
 
 - `thresh` of 1 or more.
@@ -59,9 +61,12 @@ Two settings stop all detection, and the plugin reports silence for all audio:
 | When | Call | Condition |
 | :--- | :--- | :--- |
 | Before the wake word | `is_silence`. Speech starts the wake word detection. | `listener.vad_pre_wake_enabled` is true. |
+| When no wake word follows the speech for 5 seconds | `reset` | `listener.vad_pre_wake_enabled` is true. The listener is the prerelease 0.11.3a1 or later. |
+| While the listener waits for a command without a wake word | `is_silence`, to find the start of the command. | `listener.continuous_listen` or `listener.hybrid_listen` is true. |
 | During a command | `is_silence`, to find the start and the end of the command. | Always. |
 | After a command | `extract_speech` cuts silence before speech-to-text. | `listener.remove_silence` is true. The STT plugin does not stream. The recording is over 1 second. |
 | After a command | `reset` | Always. |
+| In recording mode | `is_silence`, to stop the recording after a long silence. The limit is `listener.recording_mode_max_silence_seconds`, with a default of 30 seconds. | Always. |
 
 The default configuration of ovos-config sets `remove_silence` to true. ovos-config 3.9.2a2 also sets `vad_pre_wake_enabled` to true. The stable release 2.1.1 does not set it.
 
