@@ -68,7 +68,7 @@ Two settings stop all detection, and the plugin reports silence for all audio:
 | After a command | `reset` | Always. |
 | In recording mode | `is_silence`, to stop the recording after a long silence. The limit is `listener.recording_mode_max_silence_seconds`, with a default of 30 seconds. | Always. |
 
-The default configuration of ovos-config sets `remove_silence` to true. ovos-config 3.9.2a2 also sets `vad_pre_wake_enabled` to true. The stable release 2.1.1 does not set it.
+The default configuration of ovos-config sets `remove_silence` to true. The prereleases of ovos-config from 2.1.4a2 also set `vad_pre_wake_enabled` to true. The stable release 2.1.1 does not set it.
 
 The listener also has its own timers for speech and silence. Those times add to the delays of the plugin.
 
