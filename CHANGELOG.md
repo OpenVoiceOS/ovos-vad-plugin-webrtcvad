@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a7](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/tree/0.0.3a7) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/compare/0.0.3a6...0.0.3a7)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#26](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/pull/26) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a6](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/tree/0.0.3a6) (2026-12-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/compare/0.0.3a5...0.0.3a6)
