@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a6](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/tree/0.0.3a6) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/compare/0.0.3a5...0.0.3a6)
+
+**Merged pull requests:**
+
+- ci: use the standard PR label workflow [\#25](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/pull/25) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a5](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/tree/0.0.3a5) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-vad-plugin-webrtcvad/compare/0.0.3a4...0.0.3a5)
